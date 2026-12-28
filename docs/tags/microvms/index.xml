@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Microvms on Muhammad Azeez</title>
+		<link>http://localhost:1313/tags/microvms/</link>
+		<description>Recent content in Microvms on Muhammad Azeez</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/microvms/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Fast and Cheap PR environments on boxd.sh</title>
+				<link>http://localhost:1313/posts/boxd-pr-environments/</link>
+				<pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/boxd-pr-environments/</guid>
+				<description>&lt;p&gt;Since writing code is no longer a bottleneck, verification is now more important than ever. It&amp;rsquo;s common for devs to have multiple agents running in parallel working in different git workdirs on different stuff.&lt;/p&gt;&#xA;&lt;p&gt;However, running things locally and verifing means different agents will conflict against each other and also you may have a time-consuming setup method and you may need to seed/reset the environment after testing a PR.&lt;/p&gt;&#xA;&lt;p&gt;I have tried to build PR environments on top of k8s and ArgoCD, but tbh it was a huge pain. Since the environments were running at all times you had to waste a lot of resources. And for dependencies (like PostgreSQL) you either shared one server among all preview environments (which caused lots of issues for me) or you have to pay the resource overhead for the isolation.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

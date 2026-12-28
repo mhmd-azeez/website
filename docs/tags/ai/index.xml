@@ -1,26 +1,52 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Ai on Muhammad Azeez</title>
-    <link>http://localhost:1313/tags/ai/</link>
-    <description>Recent content in Ai on Muhammad Azeez</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
-    <lastBuildDate>Wed, 26 Nov 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/ai/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Claude Code Dev Loop for Grug Brained Developer</title>
-      <link>http://localhost:1313/posts/claude-code-dev-loop-grug/</link>
-      <pubDate>Wed, 26 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/claude-code-dev-loop-grug/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;https://grugbrain.dev/&#34;&gt;Grug&lt;/a&gt; brain small. Claude brain also small. This collection of thoughts on using AI coding agents gathered by grug brain developer.&lt;/p&gt;&#xA;&lt;h2 id=&#34;grug-think-of-one-thing&#34;&gt;Grug think of one thing&lt;/h2&gt;&#xA;&lt;p&gt;One user story. One bug. One feature. Not ten thing. Grug brain hold one thing.&lt;/p&gt;&#xA;&lt;h2 id=&#34;grug-give-claude-context&#34;&gt;Grug give Claude context&lt;/h2&gt;&#xA;&lt;p&gt;Open Plan Mode. Tell Claude what want. Reference relevant files. Paste official doc for libraries/services. Screenshot if help. Grug not make Claude guess.&lt;/p&gt;&#xA;&lt;h2 id=&#34;claude-ask-grug-answer&#34;&gt;Claude ask. Grug answer.&lt;/h2&gt;&#xA;&lt;p&gt;Claude ask question about design. About edge case. About what mean.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>The Agent Builder&#39;s Reading List: What Actually Matters</title>
-      <link>http://localhost:1313/posts/essential-llm-resources/</link>
-      <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/posts/essential-llm-resources/</guid>
-      <description>&lt;p&gt;Building AI agents? Here are the resources that actually taught me something useful, beyond the usual hype. If you&amp;rsquo;re tired of theoretical papers and want practical insights that work in the real world, start here.&lt;/p&gt;&#xA;&lt;h2 id=&#34;building-effective-agents-by-anthropic&#34;&gt;Building effective agents by Anthropic&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;What you&amp;rsquo;ll learn&lt;/strong&gt;: Stop overcomplicating things. The Anthropic team cuts through the noise and shows why the simplest agent often wins. They&amp;rsquo;re brutally honest about what doesn&amp;rsquo;t work - complex frameworks, over-engineered patterns, and agents that try to do everything. Instead, they advocate for boring solutions that actually ship: clear goals, simple tools, and relentless testing. The most valuable insight? Most &amp;ldquo;agent problems&amp;rdquo; are actually prompt engineering problems in disguise.&lt;/p&gt;</description>
-    </item>
-  </channel>
+	<channel>
+		<title>Ai on Muhammad Azeez</title>
+		<link>http://localhost:1313/tags/ai/</link>
+		<description>Recent content in Ai on Muhammad Azeez</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>From Demo to Production: Building Reliable LLM Apps</title>
+				<link>http://localhost:1313/posts/from-demo-to-production/</link>
+				<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/from-demo-to-production/</guid>
+				<description>&lt;p&gt;I gave a talk at ByteCode #16, organised by &lt;a href=&#34;https://www.instagram.com/byte.krd&#34;&gt;Byte Conference&lt;/a&gt; in Erbil on 28 November 2026, about what it takes to get an LLM app from a nice demo to something real customers can rely on. The talk is in Kurdish (Sorani) with English subtitles:&lt;/p&gt;&#xA;&lt;div style=&#34;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;&#34;&gt;&#xA;&lt;iframe style=&#34;position: absolute; top: 0; left: 0; width: 100%; height: 100%;&#34; src=&#34;https://www.youtube.com/embed/Q5G3UCobDIo?cc_load_policy=1&amp;cc_lang_pref=en&#34; title=&#34;From Demo to Production: Building Reliable LLM Apps&#34; frameborder=&#34;0&#34; allow=&#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&#34; referrerpolicy=&#34;strict-origin-when-cross-origin&#34; allowfullscreen&gt;&lt;/iframe&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;It covers four things that made &lt;a href=&#34;https://message24.net&#34;&gt;Message24&lt;/a&gt;&amp;rsquo;s AI agents reliable: managing context, reusing solutions that already exist, tools and guardrails, and evals.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Agent Harness: How I keep my LLM honest</title>
+				<link>http://localhost:1313/posts/agent-harness-hallucinations/</link>
+				<pubDate>Tue, 14 Apr 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/agent-harness-hallucinations/</guid>
+				<description>&lt;p&gt;One of the biggest problems my customers kept hitting on &lt;a href=&#34;https://message24.net&#34;&gt;Message24&lt;/a&gt; was hallucination. A shopper asks about a product that doesn&amp;rsquo;t exist; the LLM invents a price. Someone asks if an item is in stock; the LLM swears it is.&lt;/p&gt;&#xA;&lt;p&gt;Some LLMs find it really hard to say &amp;ldquo;I don&amp;rsquo;t know&amp;rdquo; (or in our case, escalate the conversation). LLMs are golden retrievers; they want to please, even if it costs them their honesty.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Claude Code from Your Phone</title>
+				<link>http://localhost:1313/posts/claude-code-from-phone/</link>
+				<pubDate>Thu, 11 Dec 2025 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/claude-code-from-phone/</guid>
+				<description>&lt;p&gt;I use &lt;a href=&#34;https://docs.anthropic.com/en/docs/claude-code&#34;&gt;Claude Code&lt;/a&gt; a lot. Sometimes I kick off a task on my machine, then want to check on it from my phone while I&amp;rsquo;m out (Why let the precious tokens expire, amirite?). Here&amp;rsquo;s my setup for accessing the same Claude Code session from anywhere.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-stack&#34;&gt;The stack&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;tmux&lt;/strong&gt; - one session, attach from multiple devices at once&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;zsh&lt;/strong&gt; - nice autocomplete makes phone typing less painful&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Tailscale&lt;/strong&gt; - VPN to access my machine from anywhere. Huge fan of Tailscale, I also use it for managing my personal servers&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Termius&lt;/strong&gt; - SSH client on iOS/Android with a good keyboard&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;tmux-config&#34;&gt;tmux config&lt;/h2&gt;&#xA;&lt;p&gt;In &lt;code&gt;~/.tmux.conf&lt;/code&gt;:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Claude Code Dev Loop for Grug Brained Developer</title>
+				<link>http://localhost:1313/posts/claude-code-dev-loop-grug/</link>
+				<pubDate>Wed, 26 Nov 2025 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/claude-code-dev-loop-grug/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;https://grugbrain.dev/&#34;&gt;Grug&lt;/a&gt; brain small. Claude brain also small. This collection of thoughts on using AI coding agents gathered by grug brain developer.&lt;/p&gt;&#xA;&lt;h2 id=&#34;grug-think-of-one-thing&#34;&gt;Grug think of one thing&lt;/h2&gt;&#xA;&lt;p&gt;One user story. One bug. One feature. Not ten thing. Grug brain hold one thing.&lt;/p&gt;&#xA;&lt;h2 id=&#34;grug-give-claude-context&#34;&gt;Grug give Claude context&lt;/h2&gt;&#xA;&lt;p&gt;Open Plan Mode. Tell Claude what want. Reference relevant files. Paste official doc for libraries/services. Screenshot if help. Grug not make Claude guess.&lt;/p&gt;&#xA;&lt;h2 id=&#34;claude-ask-grug-answer&#34;&gt;Claude ask. Grug answer.&lt;/h2&gt;&#xA;&lt;p&gt;Claude ask question about design. About edge case. About what mean.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Agent Builder&#39;s Reading List: What Actually Matters</title>
+				<link>http://localhost:1313/posts/essential-llm-resources/</link>
+				<pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/essential-llm-resources/</guid>
+				<description>&lt;p&gt;Building AI agents? Here are the resources that actually taught me something useful, beyond the usual hype. If you&amp;rsquo;re tired of theoretical papers and want practical insights that work in the real world, start here.&lt;/p&gt;&#xA;&lt;h2 id=&#34;building-effective-agents-by-anthropic&#34;&gt;Building effective agents by Anthropic&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;What you&amp;rsquo;ll learn&lt;/strong&gt;: Stop overcomplicating things. The Anthropic team cuts through the noise and shows why the simplest agent often wins. They&amp;rsquo;re brutally honest about what doesn&amp;rsquo;t work - complex frameworks, over-engineered patterns, and agents that try to do everything. Instead, they advocate for boring solutions that actually ship: clear goals, simple tools, and relentless testing. The most valuable insight? Most &amp;ldquo;agent problems&amp;rdquo; are actually prompt engineering problems in disguise.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

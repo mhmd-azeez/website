@@ -40,44 +40,44 @@ For more information about taking PostgreSQL backups, checkout my previous post.
 
 
 <meta property="og:url" content="http://localhost:1313/posts/periodic-backups-potsgresql-s3-cron/">
-  <meta property="og:site_name" content="Muhammad Azeez">
-  <meta property="og:title" content="Automatic periodic backups from PostgreSQL to S3 using Cron">
-  <meta property="og:description" content="If you’re managing your own databases you’ll need to make sure you database is backed up properly. A good option is to store your backups in an S3-compatible object storage.
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Automatic periodic backups from PostgreSQL to S3 using Cron">
+	<meta property="og:description" content="If you’re managing your own databases you’ll need to make sure you database is backed up properly. A good option is to store your backups in an S3-compatible object storage.
 Install s3cmd: sudo apt install s3cmd Configure it: s3cmd --configure It will ask you several questions, consult your S3 providers docs for more information.
 Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirname &#34;${BASH_SOURCE[0]}&#34;) 2DB_NAME=my_db 3DUMP_PATH=&#34;$DIR/$DB_NAME_$(date &#43;&#34;%Y-%m-%d@%H-%M&#34;).dump&#34; 4 5# DUMP the database 6pg_dump --encoding utf8 --format c --compress 9 --file $DUMP_PATH $DB_NAME 7 8DUMP_KEY=$DUMP_PATH | cut -c 3- # Remove the ./ from the path 9 10# Upload the dump file to S3 11s3cmd put $DUMP_PATH s3://$DB_NAME-db-backups/$DB_NAME/$DUMP_KEY 12 13# Remove the dump file from disk 14rm $DUMP_PATH For more information about taking PostgreSQL backups, checkout my previous post.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-01-29T00:00:00+00:00">
-    <meta property="article:modified_time" content="2022-01-29T00:00:00+00:00">
-    <meta property="article:tag" content="Postgresql">
-    <meta property="article:tag" content="S3">
-    <meta property="article:tag" content="Devops">
-    <meta property="article:tag" content="Cron">
-    <meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-01-29T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-01-29T00:00:00+00:00">
+		<meta property="article:tag" content="Postgresql">
+		<meta property="article:tag" content="S3">
+		<meta property="article:tag" content="Devops">
+		<meta property="article:tag" content="Cron">
+		<meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta name="twitter:title" content="Automatic periodic backups from PostgreSQL to S3 using Cron">
-  <meta name="twitter:description" content="If you’re managing your own databases you’ll need to make sure you database is backed up properly. A good option is to store your backups in an S3-compatible object storage.
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta name="twitter:title" content="Automatic periodic backups from PostgreSQL to S3 using Cron">
+	<meta name="twitter:description" content="If you’re managing your own databases you’ll need to make sure you database is backed up properly. A good option is to store your backups in an S3-compatible object storage.
 Install s3cmd: sudo apt install s3cmd Configure it: s3cmd --configure It will ask you several questions, consult your S3 providers docs for more information.
 Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirname &#34;${BASH_SOURCE[0]}&#34;) 2DB_NAME=my_db 3DUMP_PATH=&#34;$DIR/$DB_NAME_$(date &#43;&#34;%Y-%m-%d@%H-%M&#34;).dump&#34; 4 5# DUMP the database 6pg_dump --encoding utf8 --format c --compress 9 --file $DUMP_PATH $DB_NAME 7 8DUMP_KEY=$DUMP_PATH | cut -c 3- # Remove the ./ from the path 9 10# Upload the dump file to S3 11s3cmd put $DUMP_PATH s3://$DB_NAME-db-backups/$DB_NAME/$DUMP_KEY 12 13# Remove the dump file from disk 14rm $DUMP_PATH For more information about taking PostgreSQL backups, checkout my previous post.">
 
 
 
 
-  <meta itemprop="name" content="Automatic periodic backups from PostgreSQL to S3 using Cron">
-  <meta itemprop="description" content="If you’re managing your own databases you’ll need to make sure you database is backed up properly. A good option is to store your backups in an S3-compatible object storage.
+	<meta itemprop="name" content="Automatic periodic backups from PostgreSQL to S3 using Cron">
+	<meta itemprop="description" content="If you’re managing your own databases you’ll need to make sure you database is backed up properly. A good option is to store your backups in an S3-compatible object storage.
 Install s3cmd: sudo apt install s3cmd Configure it: s3cmd --configure It will ask you several questions, consult your S3 providers docs for more information.
 Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirname &#34;${BASH_SOURCE[0]}&#34;) 2DB_NAME=my_db 3DUMP_PATH=&#34;$DIR/$DB_NAME_$(date &#43;&#34;%Y-%m-%d@%H-%M&#34;).dump&#34; 4 5# DUMP the database 6pg_dump --encoding utf8 --format c --compress 9 --file $DUMP_PATH $DB_NAME 7 8DUMP_KEY=$DUMP_PATH | cut -c 3- # Remove the ./ from the path 9 10# Upload the dump file to S3 11s3cmd put $DUMP_PATH s3://$DB_NAME-db-backups/$DB_NAME/$DUMP_KEY 12 13# Remove the dump file from disk 14rm $DUMP_PATH For more information about taking PostgreSQL backups, checkout my previous post.">
-  <meta itemprop="datePublished" content="2022-01-29T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2022-01-29T00:00:00+00:00">
-  <meta itemprop="wordCount" content="171">
-  <meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta itemprop="keywords" content="Postgresql,S3,Devops,Cron">
+	<meta itemprop="datePublished" content="2022-01-29T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2022-01-29T00:00:00+00:00">
+	<meta itemprop="wordCount" content="171">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta itemprop="keywords" content="Postgresql,S3,Devops,Cron">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
   <style>
@@ -233,6 +233,7 @@ Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirn
   }
 
 </style>
+
 <link rel="stylesheet" href="/assets/css/highlight.css">
 <link rel="stylesheet" href="/assets/css/override.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
@@ -271,20 +272,20 @@ Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirn
 <ol start="3">
 <li>Write a bash script to create a postgresql dump and upload it to S3:</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#bb60d5">DIR</span><span style="color:#666">=</span><span style="color:#007020;font-weight:bold">$(</span>dirname <span style="color:#4070a0">&#34;</span><span style="color:#70a0d0">${</span><span style="color:#bb60d5">BASH_SOURCE</span>[0]<span style="color:#70a0d0">}</span><span style="color:#4070a0">&#34;</span><span style="color:#007020;font-weight:bold">)</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#bb60d5">DB_NAME</span><span style="color:#666">=</span>my_db
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#bb60d5">DUMP_PATH</span><span style="color:#666">=</span><span style="color:#4070a0">&#34;</span><span style="color:#bb60d5">$DIR</span><span style="color:#4070a0">/</span><span style="color:#bb60d5">$DB_NAME_</span><span style="color:#007020;font-weight:bold">$(</span>date +<span style="color:#4070a0">&#34;%Y-%m-%d@%H-%M&#34;</span><span style="color:#007020;font-weight:bold">)</span><span style="color:#4070a0">.dump&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span><span style="color:#60a0b0;font-style:italic"># DUMP the database</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>pg_dump --encoding utf8 --format c --compress <span style="color:#40a070">9</span> --file <span style="color:#bb60d5">$DUMP_PATH</span> <span style="color:#bb60d5">$DB_NAME</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span><span style="color:#bb60d5">DUMP_KEY</span><span style="color:#666">=</span><span style="color:#bb60d5">$DUMP_PATH</span> | cut -c 3- <span style="color:#60a0b0;font-style:italic"># Remove the ./ from the path</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#60a0b0;font-style:italic"># Upload the dump file to S3</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>s3cmd put <span style="color:#bb60d5">$DUMP_PATH</span> s3://<span style="color:#bb60d5">$DB_NAME</span>-db-backups/<span style="color:#bb60d5">$DB_NAME</span>/<span style="color:#bb60d5">$DUMP_KEY</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span><span style="color:#60a0b0;font-style:italic"># Remove the dump file from disk</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>rm <span style="color:#bb60d5">$DUMP_PATH</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#bb60d5">DIR</span><span style="color:#666">=</span><span style="color:#007020;font-weight:bold">$(</span>dirname <span style="color:#4070a0">&#34;</span><span style="color:#70a0d0">${</span><span style="color:#bb60d5">BASH_SOURCE</span>[0]<span style="color:#70a0d0">}</span><span style="color:#4070a0">&#34;</span><span style="color:#007020;font-weight:bold">)</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#bb60d5">DB_NAME</span><span style="color:#666">=</span>my_db
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#bb60d5">DUMP_PATH</span><span style="color:#666">=</span><span style="color:#4070a0">&#34;</span><span style="color:#bb60d5">$DIR</span><span style="color:#4070a0">/</span><span style="color:#bb60d5">$DB_NAME_</span><span style="color:#007020;font-weight:bold">$(</span>date +<span style="color:#4070a0">&#34;%Y-%m-%d@%H-%M&#34;</span><span style="color:#007020;font-weight:bold">)</span><span style="color:#4070a0">.dump&#34;</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span><span style="color:#60a0b0;font-style:italic"># DUMP the database</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>pg_dump --encoding utf8 --format c --compress <span style="color:#40a070">9</span> --file <span style="color:#bb60d5">$DUMP_PATH</span> <span style="color:#bb60d5">$DB_NAME</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span><span style="color:#bb60d5">DUMP_KEY</span><span style="color:#666">=</span><span style="color:#bb60d5">$DUMP_PATH</span> | cut -c 3- <span style="color:#60a0b0;font-style:italic"># Remove the ./ from the path</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#60a0b0;font-style:italic"># Upload the dump file to S3</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>s3cmd put <span style="color:#bb60d5">$DUMP_PATH</span> s3://<span style="color:#bb60d5">$DB_NAME</span>-db-backups/<span style="color:#bb60d5">$DB_NAME</span>/<span style="color:#bb60d5">$DUMP_KEY</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span><span style="color:#60a0b0;font-style:italic"># Remove the dump file from disk</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>rm <span style="color:#bb60d5">$DUMP_PATH</span>
 </span></span></code></pre></div><p>For more information about taking PostgreSQL backups, checkout <a href="https://mazeez.dev/posts/backup-and-restore-in-postgres">my previous post</a>.</p>
 <ol start="4">
 <li>Write a crontab job to run your script periodically:</li>
@@ -320,6 +321,20 @@ Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirn
   <ul>
     
     <li>
+      <a href="http://localhost:1313/posts/boxd-pr-environments/">Fast and Cheap PR environments on boxd.sh</a>
+      <span class="related-posts__date">
+        16 Dec, 2026
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/feature-flags/">Feature flags with one Postgres table</a>
+      <span class="related-posts__date">
+        02 Oct, 2026
+      </span>
+    </li>
+    
+    <li>
       <a href="http://localhost:1313/posts/planetscale-vs-hetzner-postgres/">Comparing PlanetScale PostgreSQL with Hetzner Local Postgres</a>
       <span class="related-posts__date">
         13 Nov, 2025
@@ -330,20 +345,6 @@ Write a bash script to create a postgresql dump and upload it to S3: 1DIR=$(dirn
       <a href="http://localhost:1313/posts/pg-trgm-similarity-search-and-fast-like/">String similarity search and fast LIKE operator using pg_trgm</a>
       <span class="related-posts__date">
         12 May, 2021
-      </span>
-    </li>
-    
-    <li>
-      <a href="http://localhost:1313/posts/backup-and-restore-in-postgres/">Backing up and restoring databases in Postgres</a>
-      <span class="related-posts__date">
-        01 Apr, 2021
-      </span>
-    </li>
-    
-    <li>
-      <a href="http://localhost:1313/posts/update-sideloaded-uwp-2/">&#39;Enabling automatic updates for sideloaded UWP apps: Multiple update channels&#39;</a>
-      <span class="related-posts__date">
-        25 Apr, 2020
       </span>
     </li>
     

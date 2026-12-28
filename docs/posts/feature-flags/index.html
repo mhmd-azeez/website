@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="http://localhost:1313/favicon.ico" />
+<title>Feature flags with one Postgres table | Muhammad Azeez</title>
+<meta name="title" content="Feature flags with one Postgres table" />
+<meta name="description" content="In April I had to record a screen video for Meta&rsquo;s app review (a huge pain, to be honest). The feature I was showing needed a permission Meta hadn&rsquo;t granted yet, so I couldn&rsquo;t turn it on for everyone. Recording it locally wasn&rsquo;t realistic either, because most of it depends on real webhooks. So I added a feature flag: the feature stayed off in production except on the one business I was recording." />
+<meta name="keywords" content="feature-flags,postgresql," />
+
+
+<meta property="og:url" content="http://localhost:1313/posts/feature-flags/">
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Feature flags with one Postgres table">
+	<meta property="og:description" content="In April I had to record a screen video for Meta’s app review (a huge pain, to be honest). The feature I was showing needed a permission Meta hadn’t granted yet, so I couldn’t turn it on for everyone. Recording it locally wasn’t realistic either, because most of it depends on real webhooks. So I added a feature flag: the feature stayed off in production except on the one business I was recording.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-10-02T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-10-02T00:00:00+00:00">
+		<meta property="article:tag" content="Feature-Flags">
+		<meta property="article:tag" content="Postgresql">
+		<meta property="og:image" content="http://localhost:1313/assets/images/posts/feature-flags/cover.png">
+
+
+
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/posts/feature-flags/cover.png">
+	<meta name="twitter:title" content="Feature flags with one Postgres table">
+	<meta name="twitter:description" content="In April I had to record a screen video for Meta’s app review (a huge pain, to be honest). The feature I was showing needed a permission Meta hadn’t granted yet, so I couldn’t turn it on for everyone. Recording it locally wasn’t realistic either, because most of it depends on real webhooks. So I added a feature flag: the feature stayed off in production except on the one business I was recording.">
+
+
+
+
+	<meta itemprop="name" content="Feature flags with one Postgres table">
+	<meta itemprop="description" content="In April I had to record a screen video for Meta’s app review (a huge pain, to be honest). The feature I was showing needed a permission Meta hadn’t granted yet, so I couldn’t turn it on for everyone. Recording it locally wasn’t realistic either, because most of it depends on real webhooks. So I added a feature flag: the feature stayed off in production except on the one business I was recording.">
+	<meta itemprop="datePublished" content="2026-10-02T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-10-02T00:00:00+00:00">
+	<meta itemprop="wordCount" content="431">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/posts/feature-flags/cover.png">
+	<meta itemprop="keywords" content="Feature-Flags,Postgresql">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  :root {
+    --width: 720px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #fff;
+    --heading-color: #222;
+    --text-color: #444;
+    --link-color: #3273dc;
+    --visited-color: #8b6fcb;
+    --blockquote-color: #222;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #01242e;
+      --heading-color: #eee;
+      --text-color: #ddd;
+      --link-color: #8cc2dd;
+      --visited-color: #8b6fcb;
+      --blockquote-color: #ccc;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  time {
+    font-family: monospace;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--blockquote-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    border-radius: 3px;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+
+</style>
+
+<link rel="stylesheet" href="/assets/css/highlight.css">
+<link rel="stylesheet" href="/assets/css/override.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <header><div class="site-brand site-brand--inline">
+  <a href="/" class="title">
+    <h2>Muhammad Azeez</h2>
+  </a>
+  <nav class="site-nav"><a href="/">Home</a>
+<a href="/about/">About</a>
+</nav>
+</div>
+</header>
+  <main>
+<h1>Feature flags with one Postgres table</h1>
+<p>
+  <i>
+    <time datetime='2026-10-02'>
+      02 Oct, 2026
+    </time>
+  </i>
+</p>
+<content>
+  <p>In April I had to record a screen video for Meta&rsquo;s app review (a huge pain, to be honest). The feature I was showing needed a permission Meta hadn&rsquo;t granted yet, so I couldn&rsquo;t turn it on for everyone. Recording it locally wasn&rsquo;t realistic either, because most of it depends on real webhooks. So I added a feature flag: the feature stayed off in production except on the one business I was recording.</p>
+<p>That was the first flag. Since then, I use one whenever I want to move fast without customers paying for it:</p>
+<ul>
+<li>Recording a review video for a Meta feature we don&rsquo;t have permission for yet.</li>
+<li>Trying a feature on my own business before anyone else sees it. I run Message24&rsquo;s social media on Message24, so I&rsquo;m usually the first customer of anything I build. This has been very useful in getting the UX right.</li>
+<li>Trying a different AI model without changing anything for real customers.</li>
+<li>Shipping a risky change with a switch I can flip without a redeploy if it goes wrong.</li>
+</ul>
+<p>A flag is checked everywhere the feature lives: the API, background jobs, the AI agent and the app.</p>
+<p>This is the admin page for flags. Automations is on for everyone now, and the two business overrides underneath are left over from when it was on for only those two businesses:</p>
+<p><img src="/assets/images/posts/feature-flags/feature-flags.png" alt="Feature Flags Dashboard"></p>
+<p>To keep thing simple, there&rsquo;s no flag service. Flags are rows in a key-value table in PostgreSQL:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sql" data-lang="sql"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#007020;font-weight:bold">CREATE</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">TABLE</span><span style="color:#bbb"> </span>feature_flags<span style="color:#bbb"> </span>(<span style="color:#bbb">
+</span></span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span><span style="color:#bbb">    </span><span style="color:#007020;font-weight:bold">key</span><span style="color:#bbb">         </span><span style="color:#007020">TEXT</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">PRIMARY</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">KEY</span>,<span style="color:#bbb">   </span><span style="color:#60a0b0;font-style:italic">-- &#34;automations&#34; or &#34;automations:&lt;business id&gt;&#34;
+</span></span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span><span style="color:#bbb">    </span>value<span style="color:#bbb">       </span><span style="color:#007020">TEXT</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">NOT</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">NULL</span>,<span style="color:#bbb">      </span><span style="color:#60a0b0;font-style:italic">-- &#34;on&#34;, &#34;off&#34;, &#34;0.1&#34;, a model name...
+</span></span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span><span style="color:#bbb">    </span>description<span style="color:#bbb"> </span><span style="color:#007020">TEXT</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span><span style="color:#bbb">    </span>updated_at<span style="color:#bbb">  </span>TIMESTAMPTZ<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">DEFAULT</span><span style="color:#bbb"> </span>NOW()<span style="color:#bbb">
+</span></span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>);<span style="color:#bbb">
+</span></span></span></code></pre></div><p>To decide whether a feature is on, I check from most specific to least:</p>
+<ol>
+<li>An override for this business or channel</li>
+<li>The global value</li>
+<li>The default in code, which is almost always &ldquo;off&rdquo;</li>
+</ol>
+<p>An override can go either way. A feature can be on for everyone except one business, or off for everyone except one.</p>
+<p>If reading the override fails, the answer is off. It doesn&rsquo;t fall back to the global value. The override is often what keeps a business out of a rollout, and a database hiccup shouldn&rsquo;t let it in.</p>
+<p>Flags can have different values:</p>
+<ul>
+<li><strong>On/off</strong>, for most things.</li>
+<li><strong>A rate between 0 and 1</strong>, for things like sampling 10% of AI replies to evaluate.</li>
+<li><strong>Enum</strong>, for trying out different models without affecting customers.</li>
+</ul>
+<p>Feature flags have allowed me to decouple physical deployments from delivering changes to to production. It also allows me to merge PRs much faster and make them smaller.</p>
+
+</content>
+
+
+
+<p>
+  
+  <a href="http://localhost:1313/tags/feature-flags/">#feature-flags</a>
+
+  
+  <a href="http://localhost:1313/tags/postgresql/">#postgresql</a>
+
+  
+</p>
+
+
+
+<section class="related-posts">
+  <h3>Keep reading</h3>
+  <ul>
+    
+    <li>
+      <a href="http://localhost:1313/posts/planetscale-vs-hetzner-postgres/">Comparing PlanetScale PostgreSQL with Hetzner Local Postgres</a>
+      <span class="related-posts__date">
+        13 Nov, 2025
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/periodic-backups-potsgresql-s3-cron/">Automatic periodic backups from PostgreSQL to S3 using Cron</a>
+      <span class="related-posts__date">
+        29 Jan, 2022
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/pg-trgm-similarity-search-and-fast-like/">String similarity search and fast LIKE operator using pg_trgm</a>
+      <span class="related-posts__date">
+        12 May, 2021
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/backup-and-restore-in-postgres/">Backing up and restoring databases in Postgres</a>
+      <span class="related-posts__date">
+        01 Apr, 2021
+      </span>
+    </li>
+    
+  </ul>
+</section>
+
+
+  </main>
+  <footer><div class="footer-links">
+  <a href="/">Home</a> · <a href="/about/">About</a>
+</div>
+<div class="footer-credit">Made with <a href="https://github.com/janraasch/hugo-bearblog/">Hugo ʕ•ᴥ•ʔ Bear</a></div>
+</footer>
+
+  
+</body>
+
+</html>

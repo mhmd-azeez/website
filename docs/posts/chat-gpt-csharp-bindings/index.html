@@ -12,44 +12,45 @@
 Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file.
 Or at the very least, they give you a good foundation that you can tweak and improve upon.
 
-This post is part of the C# advent calendar 2022, for other articles in this collection see C# Advent Calendar 2022." />
+This post is part of the C# advent calendar 2022, for other articles in this collection see C# Advent Calendar 2022.
+" />
 <meta name="keywords" content="csharp,native," />
 
 
 <meta property="og:url" content="http://localhost:1313/posts/chat-gpt-csharp-bindings/">
-  <meta property="og:site_name" content="Muhammad Azeez">
-  <meta property="og:title" content="Generating C# bindings for native libraries by using ChatGPT">
-  <meta property="og:description" content="One of the most boring and tedious work in wrapping native libraries in C# is writing the DllImport functions. Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file. Or at the very least, they give you a good foundation that you can tweak and improve upon.
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Generating C# bindings for native libraries by using ChatGPT">
+	<meta property="og:description" content="One of the most boring and tedious work in wrapping native libraries in C# is writing the DllImport functions. Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file. Or at the very least, they give you a good foundation that you can tweak and improve upon.
 This post is part of the C# advent calendar 2022, for other articles in this collection see C# Advent Calendar 2022.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2022-12-17T00:00:00+00:00">
-    <meta property="article:modified_time" content="2022-12-17T00:00:00+00:00">
-    <meta property="article:tag" content="Csharp">
-    <meta property="article:tag" content="Native">
-    <meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-12-17T00:00:00+00:00">
+		<meta property="article:modified_time" content="2022-12-17T00:00:00+00:00">
+		<meta property="article:tag" content="Csharp">
+		<meta property="article:tag" content="Native">
+		<meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta name="twitter:title" content="Generating C# bindings for native libraries by using ChatGPT">
-  <meta name="twitter:description" content="One of the most boring and tedious work in wrapping native libraries in C# is writing the DllImport functions. Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file. Or at the very least, they give you a good foundation that you can tweak and improve upon.
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta name="twitter:title" content="Generating C# bindings for native libraries by using ChatGPT">
+	<meta name="twitter:description" content="One of the most boring and tedious work in wrapping native libraries in C# is writing the DllImport functions. Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file. Or at the very least, they give you a good foundation that you can tweak and improve upon.
 This post is part of the C# advent calendar 2022, for other articles in this collection see C# Advent Calendar 2022.">
 
 
 
 
-  <meta itemprop="name" content="Generating C# bindings for native libraries by using ChatGPT">
-  <meta itemprop="description" content="One of the most boring and tedious work in wrapping native libraries in C# is writing the DllImport functions. Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file. Or at the very least, they give you a good foundation that you can tweak and improve upon.
+	<meta itemprop="name" content="Generating C# bindings for native libraries by using ChatGPT">
+	<meta itemprop="description" content="One of the most boring and tedious work in wrapping native libraries in C# is writing the DllImport functions. Fortunatley, Large Language Models like ChatGPT has become powerful enough to be able to generate C# bindings from a C header file. Or at the very least, they give you a good foundation that you can tweak and improve upon.
 This post is part of the C# advent calendar 2022, for other articles in this collection see C# Advent Calendar 2022.">
-  <meta itemprop="datePublished" content="2022-12-17T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2022-12-17T00:00:00+00:00">
-  <meta itemprop="wordCount" content="382">
-  <meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta itemprop="keywords" content="Csharp,Native">
+	<meta itemprop="datePublished" content="2022-12-17T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2022-12-17T00:00:00+00:00">
+	<meta itemprop="wordCount" content="382">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta itemprop="keywords" content="Csharp,Native">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
   <style>
@@ -205,6 +206,7 @@ This post is part of the C# advent calendar 2022, for other articles in this col
   }
 
 </style>
+
 <link rel="stylesheet" href="/assets/css/highlight.css">
 <link rel="stylesheet" href="/assets/css/override.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>

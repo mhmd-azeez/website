@@ -19,39 +19,39 @@ So I found an article from 2016 and decided to improve upon it and put it a nuge
 
 
 <meta property="og:url" content="http://localhost:1313/posts/update-sideloaded-uwp/">
-  <meta property="og:site_name" content="Muhammad Azeez">
-  <meta property="og:title" content="Enabling automatic updates for sideloaded UWP apps">
-  <meta property="og:description" content="Recently we wanted to enable auto-updates for an app that we were developing for a client. The app is developed in UWP and it’s sideloaded into the client’s computers. Although Microsoft has added an auto-update functionality in the 1803 build of Windows, we had a few issues with it:
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Enabling automatic updates for sideloaded UWP apps">
+	<meta property="og:description" content="Recently we wanted to enable auto-updates for an app that we were developing for a client. The app is developed in UWP and it’s sideloaded into the client’s computers. Although Microsoft has added an auto-update functionality in the 1803 build of Windows, we had a few issues with it:
 It was not very reliable We didn’t have much control over it beside a simple auto-update policy that specified how often it should check for updates. Troubleshooting was very hard as there were no clear way to find out why the auto-updater was not working properly. So I found an article from 2016 and decided to improve upon it and put it a nuget package. The library is open-source and is available on GitHub.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2018-12-28T00:00:00+00:00">
-    <meta property="article:modified_time" content="2018-12-28T00:00:00+00:00">
-    <meta property="article:tag" content="Uwp">
-    <meta property="article:tag" content="Devops">
-    <meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2018-12-28T00:00:00+00:00">
+		<meta property="article:modified_time" content="2018-12-28T00:00:00+00:00">
+		<meta property="article:tag" content="Uwp">
+		<meta property="article:tag" content="Devops">
+		<meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta name="twitter:title" content="Enabling automatic updates for sideloaded UWP apps">
-  <meta name="twitter:description" content="Recently we wanted to enable auto-updates for an app that we were developing for a client. The app is developed in UWP and it’s sideloaded into the client’s computers. Although Microsoft has added an auto-update functionality in the 1803 build of Windows, we had a few issues with it:
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta name="twitter:title" content="Enabling automatic updates for sideloaded UWP apps">
+	<meta name="twitter:description" content="Recently we wanted to enable auto-updates for an app that we were developing for a client. The app is developed in UWP and it’s sideloaded into the client’s computers. Although Microsoft has added an auto-update functionality in the 1803 build of Windows, we had a few issues with it:
 It was not very reliable We didn’t have much control over it beside a simple auto-update policy that specified how often it should check for updates. Troubleshooting was very hard as there were no clear way to find out why the auto-updater was not working properly. So I found an article from 2016 and decided to improve upon it and put it a nuget package. The library is open-source and is available on GitHub.">
 
 
 
 
-  <meta itemprop="name" content="Enabling automatic updates for sideloaded UWP apps">
-  <meta itemprop="description" content="Recently we wanted to enable auto-updates for an app that we were developing for a client. The app is developed in UWP and it’s sideloaded into the client’s computers. Although Microsoft has added an auto-update functionality in the 1803 build of Windows, we had a few issues with it:
+	<meta itemprop="name" content="Enabling automatic updates for sideloaded UWP apps">
+	<meta itemprop="description" content="Recently we wanted to enable auto-updates for an app that we were developing for a client. The app is developed in UWP and it’s sideloaded into the client’s computers. Although Microsoft has added an auto-update functionality in the 1803 build of Windows, we had a few issues with it:
 It was not very reliable We didn’t have much control over it beside a simple auto-update policy that specified how often it should check for updates. Troubleshooting was very hard as there were no clear way to find out why the auto-updater was not working properly. So I found an article from 2016 and decided to improve upon it and put it a nuget package. The library is open-source and is available on GitHub.">
-  <meta itemprop="datePublished" content="2018-12-28T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2018-12-28T00:00:00+00:00">
-  <meta itemprop="wordCount" content="503">
-  <meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta itemprop="keywords" content="Uwp,Devops">
+	<meta itemprop="datePublished" content="2018-12-28T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2018-12-28T00:00:00+00:00">
+	<meta itemprop="wordCount" content="503">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta itemprop="keywords" content="Uwp,Devops">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
   <style>
@@ -207,6 +207,7 @@ It was not very reliable We didn’t have much control over it beside a simple a
   }
 
 </style>
+
 <link rel="stylesheet" href="/assets/css/highlight.css">
 <link rel="stylesheet" href="/assets/css/override.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
@@ -255,40 +256,40 @@ It was not very reliable We didn’t have much control over it beside a simple a
 <li>Add <code>rescap</code> to the <code>IgnorableNamespaces</code>, for example: <code>IgnorableNamespaces=&quot;uap mp rescap&quot;</code></li>
 <li>Inside the <code>Package</code> tag, make sure these elements exist:</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#062873;font-weight:bold">&lt;Capabilities&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>    <span style="color:#062873;font-weight:bold">&lt;Capability</span> <span style="color:#4070a0">Name=</span><span style="color:#4070a0">&#34;internetClient&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    <span style="color:#062873;font-weight:bold">&lt;rescap:Capability</span> <span style="color:#4070a0">Name=</span><span style="color:#4070a0">&#34;packageManagement&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span><span style="color:#062873;font-weight:bold">&lt;/Capabilities&gt;</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#062873;font-weight:bold">&lt;Capabilities&gt;</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>    <span style="color:#062873;font-weight:bold">&lt;Capability</span> <span style="color:#4070a0">Name=</span><span style="color:#4070a0">&#34;internetClient&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    <span style="color:#062873;font-weight:bold">&lt;rescap:Capability</span> <span style="color:#4070a0">Name=</span><span style="color:#4070a0">&#34;packageManagement&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span><span style="color:#062873;font-weight:bold">&lt;/Capabilities&gt;</span>
 </span></span></code></pre></div><p>For more information, take a look at the <a href="https://github.com/Dwrandaz/AutoUpdateComponent/blob/master/Sample/SampleApp/Package.appxmanifest">sample apps manifest file</a>.</p>
 <ol>
 <li>Example usage:</li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#902000">var</span> path = <span style="color:#4070a0">&#34;http://localhost:5000/install/AwesomeApp.appinstaller&#34;</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#902000">var</span> info = <span style="color:#007020;font-weight:bold">await</span> AutoUpdateManager.CheckForUpdatesAsync(path);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#007020;font-weight:bold">if</span> (!info.Succeeded)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>    <span style="color:#60a0b0;font-style:italic">// There was an error in getting the update information from the server</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>    <span style="color:#60a0b0;font-style:italic">// use info.ErrorMessage to get the error message</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    <span style="color:#007020;font-weight:bold">return</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#007020;font-weight:bold">if</span> (!info.ShouldUpdate)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>    <span style="color:#60a0b0;font-style:italic">// The app is already up-to-date :)</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>    <span style="color:#007020;font-weight:bold">return</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span><span style="color:#60a0b0;font-style:italic">// You can use info.MainBundleVersion to get the update version</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span><span style="color:#902000">var</span> result = <span style="color:#007020;font-weight:bold">await</span> AutoUpdateManager.TryToUpdateAsync(info);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span><span style="color:#007020;font-weight:bold">if</span> (!result.Succeeded)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>    <span style="color:#60a0b0;font-style:italic">// There was an error in updating the app</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>    <span style="color:#60a0b0;font-style:italic">// use result.ErrorMessage to get the error message</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>    <span style="color:#007020;font-weight:bold">return</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>}
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span><span style="color:#60a0b0;font-style:italic">// Success! The app was updated, it will restart soon!</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-csharp" data-lang="csharp"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#902000">var</span> path = <span style="color:#4070a0">&#34;http://localhost:5000/install/AwesomeApp.appinstaller&#34;</span>;
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#902000">var</span> info = <span style="color:#007020;font-weight:bold">await</span> AutoUpdateManager.CheckForUpdatesAsync(path);
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#007020;font-weight:bold">if</span> (!info.Succeeded)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>{
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>    <span style="color:#60a0b0;font-style:italic">// There was an error in getting the update information from the server</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>    <span style="color:#60a0b0;font-style:italic">// use info.ErrorMessage to get the error message</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    <span style="color:#007020;font-weight:bold">return</span>;
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>}
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#007020;font-weight:bold">if</span> (!info.ShouldUpdate)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>{
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>    <span style="color:#60a0b0;font-style:italic">// The app is already up-to-date :)</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>    <span style="color:#007020;font-weight:bold">return</span>;
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>}
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span><span style="color:#60a0b0;font-style:italic">// You can use info.MainBundleVersion to get the update version</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span><span style="color:#902000">var</span> result = <span style="color:#007020;font-weight:bold">await</span> AutoUpdateManager.TryToUpdateAsync(info);
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span><span style="color:#007020;font-weight:bold">if</span> (!result.Succeeded)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>{
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>    <span style="color:#60a0b0;font-style:italic">// There was an error in updating the app</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>    <span style="color:#60a0b0;font-style:italic">// use result.ErrorMessage to get the error message</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>    <span style="color:#007020;font-weight:bold">return</span>;
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>}
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span><span style="color:#60a0b0;font-style:italic">// Success! The app was updated, it will restart soon!</span>
 </span></span></code></pre></div><p>For more infromation take a look at the <a href="https://github.com/Dwrandaz/AutoUpdateComponent/blob/master/Sample/SampleApp/MainPage.xaml.cs#L35">Sample app</a>.</p>
 <h2 id="creating-update-packages">Creating update packages</h2>
 <ol>
@@ -339,16 +340,16 @@ It was not very reliable We didn’t have much control over it beside a simple a
     </li>
     
     <li>
-      <a href="http://localhost:1313/posts/periodic-backups-potsgresql-s3-cron/">Automatic periodic backups from PostgreSQL to S3 using Cron</a>
+      <a href="http://localhost:1313/posts/boxd-pr-environments/">Fast and Cheap PR environments on boxd.sh</a>
       <span class="related-posts__date">
-        29 Jan, 2022
+        16 Dec, 2026
       </span>
     </li>
     
     <li>
-      <a href="http://localhost:1313/posts/how-to-get-an-instance-of-a-page-when-you-navigate-to-it-in-uwp/">How to get an instance of a page when you navigate to it in UWP</a>
+      <a href="http://localhost:1313/posts/periodic-backups-potsgresql-s3-cron/">Automatic periodic backups from PostgreSQL to S3 using Cron</a>
       <span class="related-posts__date">
-        26 May, 2019
+        29 Jan, 2022
       </span>
     </li>
     

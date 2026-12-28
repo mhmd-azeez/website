@@ -16,40 +16,40 @@ This tells us that either libDlibDotNetNativeDnn.so doesn&rsquo;t exist (which i
 
 
 <meta property="og:url" content="http://localhost:1313/posts/debugging-native-library-dependencies-linux/">
-  <meta property="og:site_name" content="Muhammad Azeez">
-  <meta property="og:title" content="Debugging native library dependencies on Linux">
-  <meta property="og:description" content=".NET Core apps can run on a number of operating systems. When using purely .NET libraries, deployment is a breeze. However, if you’re using a library that wraps a native (C/C&#43;&#43;) library, then you might have come across this error message when trying to run your app on Linux:
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Debugging native library dependencies on Linux">
+	<meta property="og:description" content=".NET Core apps can run on a number of operating systems. When using purely .NET libraries, deployment is a breeze. However, if you’re using a library that wraps a native (C/C&#43;&#43;) library, then you might have come across this error message when trying to run your app on Linux:
 System.TypeInitializationException: The type initializer for &#39;DlibDotNet.NativeMethods&#39; threw an exception. ---&gt; System.DllNotFoundException: Unable to load shared library &#39;DlibDotNetNativeDnn&#39; or one of its dependencies. In order to help diagnose loading problems, consider setting the LD_DEBUG environment variable: libDlibDotNetNativeDnn: cannot open shared object file: No such file or directory This tells us that either libDlibDotNetNativeDnn.so doesn’t exist (which in my case it did), or it has some other native dependencies that are missing.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2020-04-04T00:00:00+00:00">
-    <meta property="article:modified_time" content="2020-04-04T00:00:00+00:00">
-    <meta property="article:tag" content="Ldd">
-    <meta property="article:tag" content="Dotnet">
-    <meta property="article:tag" content="Linux">
-    <meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2020-04-04T00:00:00+00:00">
+		<meta property="article:modified_time" content="2020-04-04T00:00:00+00:00">
+		<meta property="article:tag" content="Ldd">
+		<meta property="article:tag" content="Dotnet">
+		<meta property="article:tag" content="Linux">
+		<meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta name="twitter:title" content="Debugging native library dependencies on Linux">
-  <meta name="twitter:description" content=".NET Core apps can run on a number of operating systems. When using purely .NET libraries, deployment is a breeze. However, if you’re using a library that wraps a native (C/C&#43;&#43;) library, then you might have come across this error message when trying to run your app on Linux:
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta name="twitter:title" content="Debugging native library dependencies on Linux">
+	<meta name="twitter:description" content=".NET Core apps can run on a number of operating systems. When using purely .NET libraries, deployment is a breeze. However, if you’re using a library that wraps a native (C/C&#43;&#43;) library, then you might have come across this error message when trying to run your app on Linux:
 System.TypeInitializationException: The type initializer for &#39;DlibDotNet.NativeMethods&#39; threw an exception. ---&gt; System.DllNotFoundException: Unable to load shared library &#39;DlibDotNetNativeDnn&#39; or one of its dependencies. In order to help diagnose loading problems, consider setting the LD_DEBUG environment variable: libDlibDotNetNativeDnn: cannot open shared object file: No such file or directory This tells us that either libDlibDotNetNativeDnn.so doesn’t exist (which in my case it did), or it has some other native dependencies that are missing.">
 
 
 
 
-  <meta itemprop="name" content="Debugging native library dependencies on Linux">
-  <meta itemprop="description" content=".NET Core apps can run on a number of operating systems. When using purely .NET libraries, deployment is a breeze. However, if you’re using a library that wraps a native (C/C&#43;&#43;) library, then you might have come across this error message when trying to run your app on Linux:
+	<meta itemprop="name" content="Debugging native library dependencies on Linux">
+	<meta itemprop="description" content=".NET Core apps can run on a number of operating systems. When using purely .NET libraries, deployment is a breeze. However, if you’re using a library that wraps a native (C/C&#43;&#43;) library, then you might have come across this error message when trying to run your app on Linux:
 System.TypeInitializationException: The type initializer for &#39;DlibDotNet.NativeMethods&#39; threw an exception. ---&gt; System.DllNotFoundException: Unable to load shared library &#39;DlibDotNetNativeDnn&#39; or one of its dependencies. In order to help diagnose loading problems, consider setting the LD_DEBUG environment variable: libDlibDotNetNativeDnn: cannot open shared object file: No such file or directory This tells us that either libDlibDotNetNativeDnn.so doesn’t exist (which in my case it did), or it has some other native dependencies that are missing.">
-  <meta itemprop="datePublished" content="2020-04-04T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2020-04-04T00:00:00+00:00">
-  <meta itemprop="wordCount" content="251">
-  <meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta itemprop="keywords" content="Ldd,Dotnet,Linux">
+	<meta itemprop="datePublished" content="2020-04-04T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2020-04-04T00:00:00+00:00">
+	<meta itemprop="wordCount" content="251">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta itemprop="keywords" content="Ldd,Dotnet,Linux">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
   <style>
@@ -205,6 +205,7 @@ System.TypeInitializationException: The type initializer for &#39;DlibDotNet.Nat
   }
 
 </style>
+
 <link rel="stylesheet" href="/assets/css/highlight.css">
 <link rel="stylesheet" href="/assets/css/override.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>

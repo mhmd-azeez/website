@@ -16,38 +16,38 @@ Sometimes you&rsquo;ve tasks that would take too much time to do in the request-
 
 
 <meta property="og:url" content="http://localhost:1313/posts/background-job-scheduling-using-hangfire/">
-  <meta property="og:site_name" content="Muhammad Azeez">
-  <meta property="og:title" content="Background Job Scheduling using Hangfire">
-  <meta property="og:description" content="Note: This post is part of C# Advent Calendar 2020.
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Background Job Scheduling using Hangfire">
+	<meta property="og:description" content="Note: This post is part of C# Advent Calendar 2020.
 Sometimes you’ve tasks that would take too much time to do in the request-response model. For example sending multiple emails. So you have to send the emails asynchronously (i.e. in the background) and returning a response before the jobs are done. Or maybe you want to do some task periodically. For example generating a resource-intensive report at midnight or sending monthly invoices to customers. In short, you want to be able to schedule jobs and be able to track their progress and see their results.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2020-12-05T00:00:00+00:00">
-    <meta property="article:modified_time" content="2020-12-05T00:00:00+00:00">
-    <meta property="article:tag" content="Hangfire">
-    <meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2020-12-05T00:00:00+00:00">
+		<meta property="article:modified_time" content="2020-12-05T00:00:00+00:00">
+		<meta property="article:tag" content="Hangfire">
+		<meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta name="twitter:title" content="Background Job Scheduling using Hangfire">
-  <meta name="twitter:description" content="Note: This post is part of C# Advent Calendar 2020.
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta name="twitter:title" content="Background Job Scheduling using Hangfire">
+	<meta name="twitter:description" content="Note: This post is part of C# Advent Calendar 2020.
 Sometimes you’ve tasks that would take too much time to do in the request-response model. For example sending multiple emails. So you have to send the emails asynchronously (i.e. in the background) and returning a response before the jobs are done. Or maybe you want to do some task periodically. For example generating a resource-intensive report at midnight or sending monthly invoices to customers. In short, you want to be able to schedule jobs and be able to track their progress and see their results.">
 
 
 
 
-  <meta itemprop="name" content="Background Job Scheduling using Hangfire">
-  <meta itemprop="description" content="Note: This post is part of C# Advent Calendar 2020.
+	<meta itemprop="name" content="Background Job Scheduling using Hangfire">
+	<meta itemprop="description" content="Note: This post is part of C# Advent Calendar 2020.
 Sometimes you’ve tasks that would take too much time to do in the request-response model. For example sending multiple emails. So you have to send the emails asynchronously (i.e. in the background) and returning a response before the jobs are done. Or maybe you want to do some task periodically. For example generating a resource-intensive report at midnight or sending monthly invoices to customers. In short, you want to be able to schedule jobs and be able to track their progress and see their results.">
-  <meta itemprop="datePublished" content="2020-12-05T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2020-12-05T00:00:00+00:00">
-  <meta itemprop="wordCount" content="674">
-  <meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
-  <meta itemprop="keywords" content="Hangfire">
+	<meta itemprop="datePublished" content="2020-12-05T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2020-12-05T00:00:00+00:00">
+	<meta itemprop="wordCount" content="674">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta itemprop="keywords" content="Hangfire">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
   <style>
@@ -203,6 +203,7 @@ Sometimes you’ve tasks that would take too much time to do in the request-resp
   }
 
 </style>
+
 <link rel="stylesheet" href="/assets/css/highlight.css">
 <link rel="stylesheet" href="/assets/css/override.css">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
@@ -240,29 +241,29 @@ Sometimes you’ve tasks that would take too much time to do in the request-resp
 <ol>
 <li>
 <p>Add these Nuget packages*:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#062873;font-weight:bold">&lt;PackageReference</span> <span style="color:#4070a0">Include=</span><span style="color:#4070a0">&#34;Hangfire.Core&#34;</span> <span style="color:#4070a0">Version=</span><span style="color:#4070a0">&#34;1.7.18&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span><span style="color:#062873;font-weight:bold">&lt;PackageReference</span> <span style="color:#4070a0">Include=</span><span style="color:#4070a0">&#34;Hangfire.AspNetCore&#34;</span> <span style="color:#4070a0">Version=</span><span style="color:#4070a0">&#34;1.7.18&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span><span style="color:#062873;font-weight:bold">&lt;PackageReference</span> <span style="color:#4070a0">Include=</span><span style="color:#4070a0">&#34;Hangfire.Storage.SQLite&#34;</span> <span style="color:#4070a0">Version=</span><span style="color:#4070a0">&#34;0.2.4&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#062873;font-weight:bold">&lt;PackageReference</span> <span style="color:#4070a0">Include=</span><span style="color:#4070a0">&#34;Hangfire.Core&#34;</span> <span style="color:#4070a0">Version=</span><span style="color:#4070a0">&#34;1.7.18&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span><span style="color:#062873;font-weight:bold">&lt;PackageReference</span> <span style="color:#4070a0">Include=</span><span style="color:#4070a0">&#34;Hangfire.AspNetCore&#34;</span> <span style="color:#4070a0">Version=</span><span style="color:#4070a0">&#34;1.7.18&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span><span style="color:#062873;font-weight:bold">&lt;PackageReference</span> <span style="color:#4070a0">Include=</span><span style="color:#4070a0">&#34;Hangfire.Storage.SQLite&#34;</span> <span style="color:#4070a0">Version=</span><span style="color:#4070a0">&#34;0.2.4&#34;</span> <span style="color:#062873;font-weight:bold">/&gt;</span>
 </span></span></code></pre></div></li>
 <li>
 <p>Add Hangfire to Dependency Container:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#60a0b0;font-style:italic">// Add Hangfire services.</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>services.AddHangfire(configuration =&gt; configuration
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>    .UseSimpleAssemblyNameTypeSerializer()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>    .UseRecommendedSerializerSettings()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>    .UseSQLiteStorage());
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8</span><span><span style="color:#60a0b0;font-style:italic">// Add the processing server as IHostedService</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9</span><span>services.AddHangfireServer();
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-csharp" data-lang="csharp"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#60a0b0;font-style:italic">// Add Hangfire services.</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>services.AddHangfire(configuration =&gt; configuration
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>    .UseSimpleAssemblyNameTypeSerializer()
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>    .UseRecommendedSerializerSettings()
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>    .UseSQLiteStorage());
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8</span><span><span style="color:#60a0b0;font-style:italic">// Add the processing server as IHostedService</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9</span><span>services.AddHangfireServer();
 </span></span></code></pre></div></li>
 <li>
 <p>Define Hangfire Dashboard route:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>app.UseEndpoints(endpoints =&gt;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    endpoints.MapRazorPages();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>    endpoints.MapHangfireDashboard();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>});
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-csharp" data-lang="csharp"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>app.UseEndpoints(endpoints =&gt;
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>{
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    endpoints.MapRazorPages();
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>    endpoints.MapHangfireDashboard();
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>});
 </span></span></code></pre></div></li>
 </ol>
 <p>Now you can run the app and go to <code>/hangfire</code> and see it. But there are no jobs yet.</p>
@@ -270,30 +271,30 @@ Sometimes you’ve tasks that would take too much time to do in the request-resp
 <p>If you want to enqueue a job in a fire-and-forget fashion (i.e. you don&rsquo;t want to wait for the result and you don&rsquo;t care much about when exactly it&rsquo;s going to happen), you do something like this:</p>
 <pre tabindex="0"><code>backgroundJobs.Enqueue(() =&gt; Console.WriteLine(&#34;Hello world from Hangfire!&#34;));
 </code></pre><p>What if you wanted to something that might require some dependencies. For example you need a connection to the database or access to configurations? Well, then you can create a class for the job and get your dependencies through Dependency Injection:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">SendEmailsJob</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>    <span style="color:#007020;font-weight:bold">public</span> SendEmailsJob(IConfiguration configuration)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>        <span style="color:#60a0b0;font-style:italic">// You can ask for configuration or any other</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        <span style="color:#60a0b0;font-style:italic">// dependency the job might need via Dependency Injection</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span><span style="color:#4070a0">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span><span style="color:#4070a0">    [JobDisplayName(&#34;Send {0} emails&#34;)]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#4070a0">    [AutomaticRetry(Attempts = 3)]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">async</span> Task Execute(<span style="color:#902000">int</span> count)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>        <span style="color:#007020;font-weight:bold">for</span> (<span style="color:#902000">int</span> i = <span style="color:#40a070">0</span>; i &lt; count; i++)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>            <span style="color:#007020;font-weight:bold">await</span> Task.Delay(<span style="color:#40a070">1000</span>);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>}
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-csharp" data-lang="csharp"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">SendEmailsJob</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>{
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>    <span style="color:#007020;font-weight:bold">public</span> SendEmailsJob(IConfiguration configuration)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    {
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>        <span style="color:#60a0b0;font-style:italic">// You can ask for configuration or any other</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        <span style="color:#60a0b0;font-style:italic">// dependency the job might need via Dependency Injection</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    }
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span><span style="color:#4070a0">
+</span></span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span><span style="color:#4070a0">    [JobDisplayName(&#34;Send {0} emails&#34;)]</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span><span style="color:#4070a0">    [AutomaticRetry(Attempts = 3)]</span>
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>    <span style="color:#007020;font-weight:bold">public</span> <span style="color:#007020;font-weight:bold">async</span> Task Execute(<span style="color:#902000">int</span> count)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>    {
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>        <span style="color:#007020;font-weight:bold">for</span> (<span style="color:#902000">int</span> i = <span style="color:#40a070">0</span>; i &lt; count; i++)
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>        {
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>            <span style="color:#007020;font-weight:bold">await</span> Task.Delay(<span style="color:#40a070">1000</span>);
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>        }
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>    }
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>}
 </span></span></code></pre></div><p>As you can see we have defined a method called <code>Execute</code> which accepts a parameter. We have also decorated it with some attributes to control how it&rsquo;s displayed in the Hangfire dashboard or how many times Hangfire would automatically retry the job if it fails.</p>
 <p>And this is how you&rsquo;d enqueue the job:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>_backgroundJobClient.Enqueue&lt;SendEmailsJob&gt;(job =&gt; job.Execute(<span style="color:#40a070">5</span>));
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-csharp" data-lang="csharp"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>_backgroundJobClient.Enqueue&lt;SendEmailsJob&gt;(job =&gt; job.Execute(<span style="color:#40a070">5</span>));
 </span></span></code></pre></div><h2 id="scheduling-jobs">Scheduling Jobs</h2>
 <p>If you want a job to be executed periodically on a defined schedule, you can write something like this:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>Hangfire.RecurringJob.AddOrUpdate&lt;SendEmailsJob&gt;(job =&gt; job.Execute(<span style="color:#40a070">10</span>), cronExpression: <span style="color:#4070a0">&#34;*/5 * * * *&#34;</span>);
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-csharp" data-lang="csharp"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>Hangfire.RecurringJob.AddOrUpdate&lt;SendEmailsJob&gt;(job =&gt; job.Execute(<span style="color:#40a070">10</span>), cronExpression: <span style="color:#4070a0">&#34;*/5 * * * *&#34;</span>);
 </span></span></code></pre></div><p><strong>Note:</strong> <code>RecurringJob</code> is a static class.</p>
 <p>The job can be a simple expression or a class. And you define the schedule using a Cron Expression. You can construct Cron expressions through sites like <a href="https://crontab.cronhub.io/">this</a> and <a href="https://crontab.guru/">this</a>.</p>
 <img src="/assets/images/posts/background-job-scheduling-using-hangfire/job.jpg" width="800">

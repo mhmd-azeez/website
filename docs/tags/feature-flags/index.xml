@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Feature-Flags on Muhammad Azeez</title>
+		<link>http://localhost:1313/tags/feature-flags/</link>
+		<description>Recent content in Feature-Flags on Muhammad Azeez</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 02 Oct 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/tags/feature-flags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Feature flags with one Postgres table</title>
+				<link>http://localhost:1313/posts/feature-flags/</link>
+				<pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/posts/feature-flags/</guid>
+				<description>&lt;p&gt;In April I had to record a screen video for Meta&amp;rsquo;s app review (a huge pain, to be honest). The feature I was showing needed a permission Meta hadn&amp;rsquo;t granted yet, so I couldn&amp;rsquo;t turn it on for everyone. Recording it locally wasn&amp;rsquo;t realistic either, because most of it depends on real webhooks. So I added a feature flag: the feature stayed off in production except on the one business I was recording.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

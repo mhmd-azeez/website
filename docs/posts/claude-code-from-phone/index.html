@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="http://localhost:1313/favicon.ico" />
+<title>Claude Code from Your Phone | Muhammad Azeez</title>
+<meta name="title" content="Claude Code from Your Phone" />
+<meta name="description" content="I use Claude Code a lot. Sometimes I kick off a task on my machine, then want to check on it from my phone while I&rsquo;m out (Why let the precious tokens expire, amirite?). Here&rsquo;s my setup for accessing the same Claude Code session from anywhere.
+The stack
+
+tmux - one session, attach from multiple devices at once
+zsh - nice autocomplete makes phone typing less painful
+Tailscale - VPN to access my machine from anywhere. Huge fan of Tailscale, I also use it for managing my personal servers
+Termius - SSH client on iOS/Android with a good keyboard
+
+tmux config
+In ~/.tmux.conf:" />
+<meta name="keywords" content="ai,workflow,tailscale," />
+
+
+<meta property="og:url" content="http://localhost:1313/posts/claude-code-from-phone/">
+	<meta property="og:site_name" content="Muhammad Azeez">
+	<meta property="og:title" content="Claude Code from Your Phone">
+	<meta property="og:description" content="I use Claude Code a lot. Sometimes I kick off a task on my machine, then want to check on it from my phone while I’m out (Why let the precious tokens expire, amirite?). Here’s my setup for accessing the same Claude Code session from anywhere.
+The stack tmux - one session, attach from multiple devices at once zsh - nice autocomplete makes phone typing less painful Tailscale - VPN to access my machine from anywhere. Huge fan of Tailscale, I also use it for managing my personal servers Termius - SSH client on iOS/Android with a good keyboard tmux config In ~/.tmux.conf:">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-12-11T00:00:00+00:00">
+		<meta property="article:modified_time" content="2025-12-11T00:00:00+00:00">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Workflow">
+		<meta property="article:tag" content="Tailscale">
+		<meta property="og:image" content="http://localhost:1313/assets/images/cover.jpg">
+
+
+
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta name="twitter:title" content="Claude Code from Your Phone">
+	<meta name="twitter:description" content="I use Claude Code a lot. Sometimes I kick off a task on my machine, then want to check on it from my phone while I’m out (Why let the precious tokens expire, amirite?). Here’s my setup for accessing the same Claude Code session from anywhere.
+The stack tmux - one session, attach from multiple devices at once zsh - nice autocomplete makes phone typing less painful Tailscale - VPN to access my machine from anywhere. Huge fan of Tailscale, I also use it for managing my personal servers Termius - SSH client on iOS/Android with a good keyboard tmux config In ~/.tmux.conf:">
+
+
+
+
+	<meta itemprop="name" content="Claude Code from Your Phone">
+	<meta itemprop="description" content="I use Claude Code a lot. Sometimes I kick off a task on my machine, then want to check on it from my phone while I’m out (Why let the precious tokens expire, amirite?). Here’s my setup for accessing the same Claude Code session from anywhere.
+The stack tmux - one session, attach from multiple devices at once zsh - nice autocomplete makes phone typing less painful Tailscale - VPN to access my machine from anywhere. Huge fan of Tailscale, I also use it for managing my personal servers Termius - SSH client on iOS/Android with a good keyboard tmux config In ~/.tmux.conf:">
+	<meta itemprop="datePublished" content="2025-12-11T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2025-12-11T00:00:00+00:00">
+	<meta itemprop="wordCount" content="236">
+	<meta itemprop="image" content="http://localhost:1313/assets/images/cover.jpg">
+	<meta itemprop="keywords" content="Ai,Workflow,Tailscale">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  :root {
+    --width: 720px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #fff;
+    --heading-color: #222;
+    --text-color: #444;
+    --link-color: #3273dc;
+    --visited-color: #8b6fcb;
+    --blockquote-color: #222;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #01242e;
+      --heading-color: #eee;
+      --text-color: #ddd;
+      --link-color: #8cc2dd;
+      --visited-color: #8b6fcb;
+      --blockquote-color: #ccc;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  time {
+    font-family: monospace;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--blockquote-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    border-radius: 3px;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+
+</style>
+
+<link rel="stylesheet" href="/assets/css/highlight.css">
+<link rel="stylesheet" href="/assets/css/override.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <header><div class="site-brand site-brand--inline">
+  <a href="/" class="title">
+    <h2>Muhammad Azeez</h2>
+  </a>
+  <nav class="site-nav"><a href="/">Home</a>
+<a href="/about/">About</a>
+</nav>
+</div>
+</header>
+  <main>
+<h1>Claude Code from Your Phone</h1>
+<p>
+  <i>
+    <time datetime='2025-12-11'>
+      11 Dec, 2025
+    </time>
+  </i>
+</p>
+<content>
+  <p>I use <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> a lot. Sometimes I kick off a task on my machine, then want to check on it from my phone while I&rsquo;m out (Why let the precious tokens expire, amirite?). Here&rsquo;s my setup for accessing the same Claude Code session from anywhere.</p>
+<h2 id="the-stack">The stack</h2>
+<ul>
+<li><strong>tmux</strong> - one session, attach from multiple devices at once</li>
+<li><strong>zsh</strong> - nice autocomplete makes phone typing less painful</li>
+<li><strong>Tailscale</strong> - VPN to access my machine from anywhere. Huge fan of Tailscale, I also use it for managing my personal servers</li>
+<li><strong>Termius</strong> - SSH client on iOS/Android with a good keyboard</li>
+</ul>
+<h2 id="tmux-config">tmux config</h2>
+<p>In <code>~/.tmux.conf</code>:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#007020">bind</span> -n F5 detach
+</span></span><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>set-option -g default-shell /bin/zsh
+</span></span></code></pre></div><p>Termius lets you add custom keys to the shortcut bar, so I added F5 there. One tap to detach when I&rsquo;m done.</p>
+<h2 id="zsh-alias">zsh alias</h2>
+<p>In <code>~/.zshrc</code>:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f0f0f0;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#007020">alias</span> <span style="color:#bb60d5">tc</span><span style="color:#666">=</span><span style="color:#4070a0">&#39;tmux attach -t claude || tmux new -s claude&#39;</span>
+</span></span></code></pre></div><p><code>tc</code> attaches to my claude session if it exists, or creates a new one. Same session name everywhere so I always land in the right place.</p>
+<h2 id="the-workflow">The workflow</h2>
+<ol>
+<li>Start Claude Code on my desktop, give it a task</li>
+<li>SSH in from my phone or laptop, type <code>tc</code></li>
+<li>I&rsquo;m looking at the same session - same context, same conversation, live</li>
+</ol>
+<p>I can have it open on my desktop and my phone at the same time. Both show the same thing. Type on either one.</p>
+<p>From my laptop:</p>
+<p><video src="/assets/videos/tmux/tmux_laptop.webm" controls></video></p>
+<p>From my phone:</p>
+<p><video src="/assets/videos/tmux/tmux_phone.webm" controls></video></p>
+
+</content>
+
+
+
+<p>
+  
+  <a href="http://localhost:1313/tags/ai/">#ai</a>
+
+  
+  <a href="http://localhost:1313/tags/workflow/">#workflow</a>
+
+  
+  <a href="http://localhost:1313/tags/tailscale/">#tailscale</a>
+
+  
+</p>
+
+
+
+<section class="related-posts">
+  <h3>Keep reading</h3>
+  <ul>
+    
+    <li>
+      <a href="http://localhost:1313/posts/claude-code-dev-loop-grug/">Claude Code Dev Loop for Grug Brained Developer</a>
+      <span class="related-posts__date">
+        26 Nov, 2025
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/essential-llm-resources/">The Agent Builder&#39;s Reading List: What Actually Matters</a>
+      <span class="related-posts__date">
+        25 Aug, 2025
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/from-demo-to-production/">From Demo to Production: Building Reliable LLM Apps</a>
+      <span class="related-posts__date">
+        29 Nov, 2026
+      </span>
+    </li>
+    
+    <li>
+      <a href="http://localhost:1313/posts/agent-harness-hallucinations/">Agent Harness: How I keep my LLM honest</a>
+      <span class="related-posts__date">
+        14 Apr, 2026
+      </span>
+    </li>
+    
+  </ul>
+</section>
+
+
+  </main>
+  <footer><div class="footer-links">
+  <a href="/">Home</a> · <a href="/about/">About</a>
+</div>
+<div class="footer-credit">Made with <a href="https://github.com/janraasch/hugo-bearblog/">Hugo ʕ•ᴥ•ʔ Bear</a></div>
+</footer>
+
+  
+</body>
+
+</html>
